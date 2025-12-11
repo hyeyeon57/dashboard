@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 제작 대시보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <style>::-webkit-scrollbar { display: none;}</style>
+</head>
+<body class="bg-gray-50">
+<div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white shadow-lg z-50">
+    <div class="p-6 border-b border-gray-200">
+        <h1 class="text-xl font-bold text-gray-800">
+            <i class="fa-solid fa-chart-line text-blue-600 mr-2"></i>
+            Analytics Pro
+        </h1>
+    </div>
+    
+    <nav class="mt-6">
+        <div class="px-4 space-y-2">
+            <a href="#" class="flex items-center px-4 py-3 text-gray-700 bg-blue-50 border-r-4 border-blue-600 rounded-l-lg">
+                <i class="fa-solid fa-gauge mr-3"></i>
+                대시보드
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                <i class="fa-solid fa-chart-bar mr-3"></i>
+                분석 리포트
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                <i class="fa-solid fa-file-lines mr-3"></i>
+                문서 관리
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                <i class="fa-solid fa-clock mr-3"></i>
+                제작 타임라인
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                <i class="fa-solid fa-cog mr-3"></i>
+                설정
+            </a>
+        </div>
+    </nav>
+</div>
+<div id="main-content" class="ml-64">
+    <header id="header" class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">포트폴리오 제작 대시보드</h2>
+                <p class="text-gray-600 text-sm mt-1">포트폴리오 제작 진행 상황 및 성과 분석</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <i class="fa-solid fa-bell text-gray-400 text-xl cursor-pointer"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </div>
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-10 h-10 rounded-full">
+            </div>
+        </div>
+    </header>
+    <main id="dashboard-main" class="p-6">
+        <div id="stats-cards" class="grid grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">전체 페이지</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">5</p>
+                        <p class="text-green-600 text-sm mt-1">
+                            <i class="fa-solid fa-arrow-up mr-1"></i>
+                            +2 이번 주
+                        </p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <i class="fa-solid fa-folder text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">진행중 페이지</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">0</p>
+                        <p class="text-orange-600 text-sm mt-1">
+                            <i class="fa-solid fa-clock mr-1"></i>
+                            평균 진행률 100%
+                        </p>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-lg">
+                        <i class="fa-solid fa-tasks text-orange-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">완료된 페이지</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">5</p>
+                        <p class="text-green-600 text-sm mt-1">
+                            <i class="fa-solid fa-check mr-1"></i>
+                            100% 완료
+                        </p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <i class="fa-solid fa-check-circle text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">제작 진행률</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">100%</p>
+                        <p class="text-green-600 text-sm mt-1">
+                            <i class="fa-solid fa-arrow-up mr-1"></i>
+                            +8% 지난주 대비
+                        </p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <i class="fa-solid fa-users text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="charts-row-1" class="grid grid-cols-2 gap-6 mb-8">
+            <div id="progress-chart-card" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">페이지별 진행률</h3>
+                <div id="progressChart" style="height: 300px;"></div>
+            </div>
+            
+            <div id="pie-chart-card" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">페이지 상태 분포</h3>
+                <div id="pieChart" style="height: 300px;"></div>
+            </div>
+        </div>
+        <div id="charts-row-2" class="grid grid-cols-2 gap-6 mb-8">
+            <div id="radar-chart-card" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">문서 작성 진척도</h3>
+                <div id="radarChart" style="height: 350px;"></div>
+            </div>
+            
+            <div id="line-chart-card" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">주차별 제작 진척도</h3>
+                <div id="lineChart" style="height: 350px;"></div>
+            </div>
+        </div>
+        <div id="timeline-section" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-6">제작 타임라인</h3>
+            <div id="timelineChart" style="height: 400px;"></div>
+        </div>
+        <div id="charts-row-3" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div id="funnel-chart-card" class="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">제작 단계별 현황</h3>
+                <div id="funnelChart" style="height: 300px;"></div>
+            </div>
+            
+            <div id="bubble-card" class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 md:col-span-2">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">요일별 작업 효율 (버블)</h3>
+                <div id="bubbleChart" style="height: 380px;"></div>
+            </div>
+        </div>
+        <div id="charts-row-4" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div id="boxplot-card" class="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">작업 시간 분포</h3>
+                <div id="boxplotChart" style="height: 260px;"></div>
+            </div>
+            <div id="area-chart-section" class="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">누적 제작 진척도</h3>
+                <div id="areaChart" style="height: 260px;"></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+window.addEventListener('load', function() {
+    try {
+        // 페이지별 진행률 바 차트
+        var progressData = [{
+            type: 'bar',
+            x: ['홈', '프로젝트 리스트', '프로젝트 상세', '대시보드', 'Admin'],
+            y: [100, 100, 100, 100, 100],
+            name: '진행률',
+            marker: { color: '#3B82F6' }
+        }];
+        
+        var progressLayout = {
+            title: { text: '', font: { size: 14 } },
+            xaxis: { title: '페이지' },
+            yaxis: { title: '진행률 (%)' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('progressChart', progressData, progressLayout, {responsive: true, displayModeBar: false});
+
+        // 페이지 상태 분포 파이 차트
+        var pieData = [{
+            type: 'pie',
+            labels: ['완료', '진행중', '설계중', '미시작'],
+            values: [5, 0, 0, 0],
+            marker: { colors: ['#10B981', '#F59E0B', '#6B7280', '#EF4444'] }
+        }];
+        
+        var pieLayout = {
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('pieChart', pieData, pieLayout, {responsive: true, displayModeBar: false});
+
+        // 레이더 차트 - 문서 작성 진척도
+        var radarData = [{
+            type: 'scatterpolar',
+            r: [85, 40, 80, 40, 30, 45],
+            theta: ['IA', '요구사항', 'FD', '와이어프레임', 'TC', '기타'],
+            fill: 'toself',
+            name: '문서 작성 진척도 (%)',
+            line: { color: '#3B82F6', width: 2 },
+            fillcolor: 'rgba(59, 130, 246, 0.1)',
+            connectgaps: true
+        }];
+        
+        var radarLayout = {
+            polar: {
+                radialaxis: {
+                    visible: true,
+                    range: [0, 100],
+                    title: '진척도 (%)'
+                }
+            },
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('radarChart', radarData, radarLayout, {responsive: true, displayModeBar: false});
+
+        // 주차별 제작 진척도 라인 차트
+        var lineData = [{
+            type: 'scatter',
+            mode: 'lines+markers',
+            x: ['1주차', '2주차', '3주차', '4주차', '5주차', '6주차'],
+            y: [20, 35, 50, 70, 85, 100],
+            name: '제작 진척도',
+            line: { color: '#10B981', width: 3 },
+            marker: { color: '#10B981', size: 8 }
+        }];
+        
+        var lineLayout = {
+            xaxis: { title: '주차 (가로축)' },
+            yaxis: { title: '진척도 (%) (세로축)' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('lineChart', lineData, lineLayout, {responsive: true, displayModeBar: false});
+
+        // 타임라인 차트
+        var timelineData = [{
+            type: 'scatter',
+            mode: 'markers+text',
+            x: ['2024-01-15', '2024-02-20', '2024-03-10', '2024-04-05'],
+            y: [1, 2, 3, 4],
+            text: ['화면설계 완료', '디자인 완료', '개발 시작', '배포 성공'],
+            name: '제작 이벤트',
+            textposition: 'right',
+            marker: { 
+                color: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'],
+                size: 15
+            }
+        }];
+        
+        var timelineLayout = {
+            xaxis: { title: '날짜 (가로축)', type: 'date' },
+            yaxis: { 
+                title: '이벤트 순서 (세로축)',
+                tickvals: [1, 2, 3, 4],
+                ticktext: ['1', '2', '3', '4']
+            },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('timelineChart', timelineData, timelineLayout, {responsive: true, displayModeBar: false});
+
+        // 펀넬 차트
+        var funnelData = [{
+            type: 'funnel',
+            y: ['기획', '설계', '개발', '테스트', '배포'],
+            x: [100, 80, 60, 40, 25],
+            name: '제작 단계',
+            marker: { color: '#3B82F6' }
+        }];
+        
+        var funnelLayout = {
+            xaxis: { title: '진행률 (%) (가로축)' },
+            yaxis: { title: '제작 단계 (세로축)' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('funnelChart', funnelData, funnelLayout, {responsive: true, displayModeBar: false});
+
+        // 버블 차트 - 요일별 작업 효율
+        var bubbleData = [{
+            type: 'scatter',
+            mode: 'markers',
+            // X: 작업 총 시간(시간), Y: 작업 난이도(1~5), size: 집중도
+            x: [5, 6, 7, 4, 8, 9, 6],
+            y: [3, 4, 4, 2, 5, 5, 4],
+            text: ['월', '화', '수', '목', '금', '토', '일'],
+            name: '작업 효율',
+            marker: {
+                size: [30, 35, 45, 25, 55, 65, 40],
+                color: ['#3B82F6', '#3B82F6', '#3B82F6', '#3B82F6', '#3B82F6', '#10B981', '#3B82F6'],
+                sizemode: 'diameter',
+                sizeref: 2,
+                opacity: 0.7
+            }
+        }];
+        
+        var bubbleLayout = {
+            xaxis: { title: '작업 총 시간 (가로축, 시간)' },
+            yaxis: { title: '작업 난이도 (세로축, 1~5)' },
+            margin: { t: 60, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true,
+            annotations: [
+                {
+                    x: 0.02,
+                    y: 0.98,
+                    xref: 'paper',
+                    yref: 'paper',
+                    text: '<b>X축: 작업 총 시간 (시간)<br>Y축: 작업 난이도 (1~5)<br>버블 크기: 집중도</b>',
+                    showarrow: false,
+                    align: 'left',
+                    bgcolor: 'rgba(255, 255, 255, 0.8)',
+                    bordercolor: '#3B82F6',
+                    borderwidth: 1,
+                    borderpad: 8,
+                    font: { size: 11, color: '#1F2937' }
+                }
+            ]
+        };
+        
+        Plotly.newPlot('bubbleChart', bubbleData, bubbleLayout, {responsive: true, displayModeBar: false});
+
+        // 박스플롯 - 작업 시간 분포
+        // 이미지 통계값: min=2, q1=5, median=6.5, q3=8, max=10, mean=6.4375
+        var boxplotData = [{
+            type: 'box',
+            y: [2, 2, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10],
+            name: '작업 시간 분포',
+            marker: { color: '#10B981' },
+            boxmean: false,
+            boxpoints: false,
+            showlegend: true
+        }];
+        
+        var boxplotLayout = {
+            xaxis: { title: '작업 시간 (가로축)', showticklabels: false },
+            yaxis: { 
+                title: '작업 시간 (시간) (세로축)',
+                range: [0, 12]
+            },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('boxplotChart', boxplotData, boxplotLayout, {responsive: true, displayModeBar: false});
+
+        // 누적 제작 진척도 영역 차트
+        var areaData = [{
+            type: 'scatter',
+            mode: 'lines',
+            fill: 'tozeroy',
+            x: ['1주차', '2주차', '3주차', '4주차', '5주차', '6주차'],
+            y: [20, 35, 50, 70, 85, 100],
+            name: '누적 제작 진척도',
+            fillcolor: 'rgba(59, 130, 246, 0.3)',
+            line: { color: '#3B82F6' }
+        }];
+        
+        var areaLayout = {
+            xaxis: { title: '주차 (가로축)' },
+            yaxis: { title: '누적 진척도 (%) (세로축)' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#F9FAFB',
+            paper_bgcolor: 'white',
+            showlegend: true
+        };
+        
+        Plotly.newPlot('areaChart', areaData, areaLayout, {responsive: true, displayModeBar: false});
+
+    } catch(e) {
+        console.error('Chart rendering error:', e);
+    }
+});
+</script>
+</body>
+</html>
+
